@@ -2,26 +2,18 @@
 
 > Segler Ink is building an e-ink device that gives up nothing to LCD and OLED screens, and beats them with everything e-ink does better. The project is a privately run prototype, built on the open Modos Labs Glider platform.
 
-## Why a fast e-ink tablet
+## Measured on the first board
 
-- Fast enough to be a tablet: scrolling, typing, drawing and video that keep up with the hand. A full tablet, not an ereader you put up with.
-- Easy on the eyes: the image is made of physical ink, not glowing pixels, and the matte surface keeps glare low. A built-in light is there when the room is dark.
-- Clearer in sunlight: the screen reflects ambient light the way paper does. Outdoors it gets easier to read instead of washing out.
-- Power only when the page changes: e-ink holds an image without power. A still page costs almost nothing to keep on screen; only changes draw power.
-- Open foundation: built on the Modos Labs Glider, an open e-ink platform, rather than a closed system.
+Measured on board 1 in November 2026, on a 1872 × 1404 panel.
 
-## Targets
-
-Design targets for the prototype, not measured results.
-
-- Refresh rate: 60 Hz+
-- Input latency: under 30 ms
-- Panel: monochrome
-- Battery: days
+- Screen: 10.3-inch, driven at 40 Hz
+- Page turn: 0.4 s from the button press to the first change on screen (the goal is 0.2 s)
+- Battery, in use: 6.8 h awake with the screen idle and the light off
+- Wake from standby: 1.8 s
 
 ## The board
 
-The Segler V1 mainboard, designed from scratch for a battery-powered tablet: a Linux system-in-package runs the software, an FPGA with the open Caster controller from the Glider project drives the e-ink panel, and a small microcontroller looks after power and charging. 95 × 90 mm, 6 copper layers, 457 parts, 2 × USB-C. The images on the site are 3D renders of the KiCad design, not photos; the first boards have not been built yet.
+The Segler V1 mainboard, based on the open-source Glider board files from Modos Labs and reworked for a battery-powered tablet: a Linux system-in-package runs the software, an FPGA with Glider's open Caster controller drives the e-ink panel, and a small microcontroller looks after power and charging. 95 × 90 mm, 6 copper layers, 457 parts, 2 × USB-C. The images on the site are 3D renders of the KiCad design; the first boards are built and run the prototype tablet.
 
 ## The name
 

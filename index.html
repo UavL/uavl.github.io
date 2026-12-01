@@ -7,16 +7,16 @@
 <!-- CSP: the inline style and script blocks are allowed by their SHA-256 hash.
      After editing either block, regenerate both hashes and paste them below:
      python3 -c "import re,hashlib,base64;s=open('index.html','rb').read();[print(t.decode(),'sha256-'+base64.b64encode(hashlib.sha256(b).digest()).decode()) for t,b in re.findall(rb'\n<(style|script)>(.*?)</\1>',s,re.S)]" -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FA+6+Z0LJYxJToeuAJh5k5FRT4jE0U8uU8fHgbZov4E='; style-src 'sha256-5ddrQp6Uuf8Kvf5oTSvcHw4uYkO3jHnesig+Ea7YqLo='; img-src 'self' data:; font-src data:; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-H2mN4J/jIae9ZKKLGUTjAMIvPhYYyCPUn1hZOk50YW0='; style-src 'sha256-WrfPnXapH6dJrFniW3EoQfN4r9Y4MHj2lm/dEtoqMtY='; img-src 'self' data:; font-src data:; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Segler Ink – Faster Electrical Ink: a 60 Hz e-ink tablet</title>
-<meta name="description" content="Segler Ink is a fast e-ink tablet project targeting 60 Hz+ refresh and under 30 ms input latency, readable in sunlight and built on the open Modos Labs Glider.">
+<title>Segler Ink – Faster Electrical Ink: a fast e-ink tablet</title>
+<meta name="description" content="Segler Ink is a fast e-ink tablet built on the open Modos Labs Glider. The first boards run Linux on a 10.3-inch panel at 40 Hz.">
 <link rel="canonical" href="https://segler-ink.de/">
 <meta name="theme-color" content="#f3f5fe">
 <meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Segler Ink">
-<meta property="og:title" content="Segler Ink – Faster Electrical Ink: a 60 Hz e-ink tablet">
+<meta property="og:title" content="Segler Ink – Faster Electrical Ink: a fast e-ink tablet">
 <meta property="og:description" content="A prototype e-ink tablet aiming to keep up with LCD and OLED screens while staying easy on the eyes, readable in sunlight and frugal with power.">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://segler-ink.de/">
@@ -27,7 +27,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/segler-ink-icon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://segler-ink.de/#website","url":"https://segler-ink.de/","name":"Segler Ink","inLanguage":"en","publisher":{"@id":"https://segler-ink.de/#org"}},{"@type":"Organization","@id":"https://segler-ink.de/#org","name":"Segler Ink","url":"https://segler-ink.de/","logo":"https://segler-ink.de/apple-touch-icon.png","email":"lum.rama@segler-ink.de","description":"A fast e-ink tablet project targeting 60 Hz+ refresh, built on the open Modos Labs Glider."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://segler-ink.de/#website","url":"https://segler-ink.de/","name":"Segler Ink","inLanguage":"en","publisher":{"@id":"https://segler-ink.de/#org"}},{"@type":"Organization","@id":"https://segler-ink.de/#org","name":"Segler Ink","url":"https://segler-ink.de/","logo":"https://segler-ink.de/apple-touch-icon.png","email":"lum.rama@segler-ink.de","description":"A fast e-ink tablet built on the open Modos Labs Glider, with a 10.3-inch panel at 40 Hz."}]}</script>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
 @font-face {
@@ -172,7 +172,7 @@ section[id] { scroll-margin-top: 24px; }
 .stat { display: flex; flex-direction: column; gap: 10px; padding: 22px 22px 24px; background: color-mix(in srgb, var(--n-100) 82%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .stat dt { font-size: 0.75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--n-700); }
 .stat dd { margin: 0; font-size: clamp(1.625rem, 0.25rem + 3vw, 2.125rem); font-weight: 500; line-height: 1.1; letter-spacing: -.02em; }
-.note { font-size: 0.8125rem; line-height: 1.6; color: var(--n-700); }
+.note { max-width: 640px; font-size: 0.8125rem; line-height: 1.6; color: var(--n-700); text-wrap: pretty; }
 
 .board { display: flex; flex-direction: column; gap: 22px; padding-top: 96px; }
 .board-lede { font-size: 1rem; line-height: 1.6; color: var(--n-800); max-width: 56ch; text-wrap: pretty; }
@@ -334,7 +334,7 @@ footer { display: flex; flex-direction: column; gap: 20px; padding-top: 120px; m
     </div>
     <div class="dev-cap" id="dev-cap">
       <p class="kicker">The device</p>
-      <p><span class="mono-only">Drawn after the current prototype: an 8-inch e-ink panel in a 3D-printed case.</span><span class="color-only">The same 8-inch body, imagined with a color e-ink panel. A plan for after the monochrome prototype.</span></p>
+      <p><span class="mono-only">Drawn after the current prototype: a 10.3-inch e-ink panel in a 3D-printed case.</span><span class="color-only">The same 10.3-inch body, imagined with a color e-ink panel. A plan for after the monochrome prototype.</span></p>
     </div>
   </div>
 
@@ -346,8 +346,7 @@ footer { display: flex; flex-direction: column; gap: 20px; padding-top: 120px; m
       <a class="rail-brand" href="#top"><svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="logo-tile" width="64" height="64" rx="14"/><g transform="translate(32 33) scale(0.8) translate(-32 -29.5)"><path class="logo-page" d="M15 45.2V20Q15 16 18 13L30 4Q33 2 33 6C34 20 31 34 25.3 45.3Q20 44.2 15 45.2Z"/><path class="logo-mid" d="M29 46.1C35 35.5 38 24 37 14Q37 11 40 10L45 8Q48 7 47 10C46 24 40 36.5 31.4 46.7Z"/><path class="logo-page" d="M34 47.4C42 39.5 47 30 50 22Q51 19 54 19L58 19Q60 19 59 21C55 32 46.5 42 37 48Z"/><path class="logo-wave" d="M6 52C14 46 22 47 32 50C42 53 50 52 58 47C52 55 42 57 32 54C22 51 14 50 6 52Z"/></g></svg>Segler Ink</a>
       <p class="rail-sub">Faster Electrical Ink</p>
       <nav aria-label="Sections" class="rail-nav">
-        <a class="rail-link mono-only" href="#different" data-section="different"><span>Why e-ink</span><svg width="12" height="12" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M128 40v176M56 144l72 72 72-72" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <a class="rail-link mono-only" href="#targets" data-section="targets"><span>Targets</span><svg width="12" height="12" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M128 40v176M56 144l72 72 72-72" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="rail-link mono-only" href="#measured" data-section="measured"><span>Measured</span><svg width="12" height="12" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M128 40v176M56 144l72 72 72-72" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <a class="rail-link mono-only" href="#board" data-section="board"><span>The board</span><svg width="12" height="12" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M128 40v176M56 144l72 72 72-72" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <a class="rail-link color-only" href="#plans" data-section="plans"><span>Color plans</span><svg width="12" height="12" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M128 40v176M56 144l72 72 72-72" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <a class="rail-link color-only" href="#roadmap" data-section="roadmap"><span>Roadmap</span><svg width="12" height="12" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M128 40v176M56 144l72 72 72-72" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -367,31 +366,21 @@ footer { display: flex; flex-direction: column; gap: 20px; padding-top: 120px; m
         <p class="lede color-only">After the monochrome prototype, we want to bring the same speed to a color e-ink tablet: soft, paper-like color that you read in daylight instead of staring into.</p>
       </section>
 
-      <section class="why mono-only" id="different" aria-labelledby="different-title">
-        <h2 class="kicker" id="different-title">Why a fast e-ink tablet</h2>
-        <ol class="items">
-          <li class="item"><span class="item-num" aria-hidden="true">01</span><div class="item-body"><h3>Fast enough to be a tablet.</h3><p>The goal: scrolling, typing, drawing and video that keep up with the hand. A full tablet, not an ereader you put up with.</p></div></li>
-          <li class="item"><span class="item-num" aria-hidden="true">02</span><div class="item-body"><h3>Easy on the eyes.</h3><p>The image is made of physical ink, not glowing pixels, and the matte surface keeps glare low. A built-in light is there when the room is dark.</p></div></li>
-          <li class="item"><span class="item-num" aria-hidden="true">03</span><div class="item-body"><h3>Clearer in sunlight.</h3><p>The screen reflects ambient light the way paper does. Outdoors it gets easier to read instead of washing out.</p></div></li>
-          <li class="item"><span class="item-num" aria-hidden="true">04</span><div class="item-body"><h3>Power only when the page changes.</h3><p>E-ink holds an image without power. A still page costs almost nothing to keep on screen; only changes draw power.</p></div></li>
-          <li class="item"><span class="item-num" aria-hidden="true">05</span><div class="item-body"><h3>Open foundation.</h3><p>Built on the Modos Labs Glider, an open e-ink platform, rather than a closed system.</p></div></li>
-        </ol>
-      </section>
 
-      <section class="targets mono-only" id="targets" aria-labelledby="targets-title">
-        <h2 class="kicker" id="targets-title">Targets</h2>
+      <section class="targets mono-only" id="measured" aria-labelledby="measured-title">
+        <h2 class="kicker" id="measured-title">Measured on the first board</h2>
         <dl class="stats">
-          <div class="stat"><dt>Refresh rate</dt><dd>60&nbsp;Hz+</dd></div>
-          <div class="stat"><dt>Input latency</dt><dd>&lt;&nbsp;30&nbsp;ms</dd></div>
-          <div class="stat"><dt>Panel</dt><dd>Monochrome</dd></div>
-          <div class="stat"><dt>Battery</dt><dd>Days</dd></div>
+          <div class="stat"><dt>Screen</dt><dd>10.3″, 40&nbsp;Hz</dd></div>
+          <div class="stat"><dt>Page turn</dt><dd>0.4&nbsp;s</dd></div>
+          <div class="stat"><dt>Battery, in use</dt><dd>6.8&nbsp;h</dd></div>
+          <div class="stat"><dt>Wake from standby</dt><dd>1.8&nbsp;s</dd></div>
         </dl>
-        <p class="note">Design targets for the prototype, not measured results.</p>
+        <p class="note">Measured on board 1 in November 2026, on a 1872&nbsp;×&nbsp;1404 panel. Page turn: from the button press to the first change on screen; the goal is 0.2&nbsp;s. Battery: awake with the screen idle and the light off, until it switched itself off.</p>
       </section>
 
       <section class="board mono-only" id="board" aria-labelledby="board-title">
         <h2 class="kicker" id="board-title">The board</h2>
-        <p class="board-lede">The Segler V1 mainboard, designed from scratch for a battery-powered tablet. A Linux system-in-package runs the software, an FPGA with the open Caster controller from the Glider project drives the e-ink panel, and a small microcontroller looks after power and charging.</p>
+        <p class="board-lede">The Segler V1 mainboard, based on the open-source Glider board files from Modos Labs and reworked for a battery-powered tablet. A Linux system-in-package runs the software, an FPGA with Glider’s open Caster controller drives the e-ink panel, and a small microcontroller looks after power and charging.</p>
         <figure class="board-hero">
           <img src="board-3d.png" width="1600" height="1133" loading="lazy" decoding="async" alt="3D render of the Segler V1 mainboard at an angle: a green circuit board with the FPGA, its DDR3L memory, the OSD62x system-in-package, the power management chip and two USB-C ports.">
         </figure>
@@ -411,7 +400,7 @@ footer { display: flex; flex-direction: column; gap: 20px; padding-top: 120px; m
           <div class="stat"><dt>Parts placed</dt><dd>457</dd></div>
           <div class="stat"><dt>Ports</dt><dd>2&nbsp;×&nbsp;USB-C</dd></div>
         </dl>
-        <p class="note">3D renders of the KiCad design, not photos. The first boards have not been built yet.</p>
+        <p class="note">3D renders of the KiCad design. The first boards are built and run the tablet shown below.</p>
       </section>
 
       <section class="why color-only" id="plans" aria-labelledby="plans-title">
@@ -587,7 +576,7 @@ footer { display: flex; flex-direction: column; gap: 20px; padding-top: 120px; m
   var scrollRaf = 0;
   function updateActive() {
     var line = window.innerHeight * 0.4, act = null;
-    ['different', 'targets', 'board', 'plans', 'roadmap'].forEach(function (id) {
+    ['measured', 'board', 'plans', 'roadmap'].forEach(function (id) {
       var el = $(id);
       if (el && el.offsetParent && el.getBoundingClientRect().top <= line) act = id;
     });
@@ -601,7 +590,7 @@ footer { display: flex; flex-direction: column; gap: 20px; padding-top: 120px; m
   // ── device reveal while scrolling past the spacer ───────────────
   // While the device is shown, the water and boat are clipped to its screen;
   // screenRect holds that screen in client coordinates (null otherwise).
-  // the prototype's case in mm: an 8-inch panel (121.9 x 162.6) with 4.1 mm bezels, 3.8 mm on the left and 12.6 mm on the right
+  // the prototype's case in units of the panel's proportions (screen 121.9 x 162.6), bezels as measured from a photo of it
   var DEV_W = 138.3, DEV_H = 170.8;
   var devW = 0, layersHidden = false, screenRect = null, settled = false;
   function inScreen(x, y) {
