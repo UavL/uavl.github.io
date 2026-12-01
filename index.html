@@ -7,7 +7,7 @@
 <!-- CSP: the inline style and script blocks are allowed by their SHA-256 hash.
      After editing either block, regenerate both hashes and paste them below:
      python3 -c "import re,hashlib,base64;s=open('index.html','rb').read();[print(t.decode(),'sha256-'+base64.b64encode(hashlib.sha256(b).digest()).decode()) for t,b in re.findall(rb'\n<(style|script)>(.*?)</\1>',s,re.S)]" -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-c6M1FP5Vqe7WYIjt/R4xS0m6y62Efy8uIoJFRrH/YKo='; style-src 'sha256-MB6AlELdtfUelad26yfpGT8VHGfnJXe44Jn5ljzR46k='; img-src 'self' data:; font-src data:; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8EU3wSfWJYwbcPBQ+4orBWKbS4Gei05P8oxMIDV/aoE='; style-src 'sha256-MB6AlELdtfUelad26yfpGT8VHGfnJXe44Jn5ljzR46k='; img-src 'self' data:; font-src data:; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Segler Ink – Faster Electrical Ink: a 60 Hz e-ink tablet</title>
 <meta name="description" content="Segler Ink is a fast e-ink tablet project targeting 60 Hz+ refresh and under 30 ms input latency, readable in sunlight and built on the open Modos Labs Glider.">
@@ -774,7 +774,7 @@ footer { display: flex; flex-direction: column; gap: 20px; padding-top: 120px; m
     });
   }
 
-  function onScroll() { scrollRaf = 0; updateActive(); layoutDevice(); placeRipples(); }
+  function onScroll() { scrollRaf = 0; updateActive(); layoutDevice(); placeRipples(); redrawPausedBoards(); }
   function scheduleScroll() { if (!scrollRaf) scrollRaf = requestAnimationFrame(onScroll); }
   window.addEventListener('scroll', scheduleScroll, { passive: true });
   window.addEventListener('resize', scheduleScroll, { passive: true });
@@ -1153,6 +1153,33 @@ footer { display: flex; flex-direction: column; gap: 20px; padding-top: 120px; m
   // ── sketch: the boat, its wake, buoys and stones ────────────────
   var boat = null, drops = [], hover = null, lastW = 0, lastH = 0, ro = null, sketchScale = 1;
   var ctx = sketch.getContext('2d');
+  // The board renders float above the water: the boat and its marks pass under
+  // them. Each frame erases the sketch in the shape of every board image on
+  // screen (its own transparency is the stencil).
+  var boardImgs = [].slice.call(document.querySelectorAll('.board img')), boardsCut = false;
+  function cutBoards() {
+    var k = sketchScale, vh = window.innerHeight, any = false;
+    ctx.save();
+    ctx.globalCompositeOperation = 'destination-out';
+    boardImgs.forEach(function (img) {
+      if (!img.complete || !img.naturalWidth) return;
+      var r = img.getBoundingClientRect();
+      if (!r.width || r.bottom < 0 || r.top > vh) return;
+      any = true;
+      ctx.drawImage(img, r.left * k, r.top * k, r.width * k, r.height * k);
+    });
+    ctx.restore();
+    boardsCut = any;
+  }
+  // a paused sketch is drawn once, so redraw it while a board moves across it
+  function boardsInView() {
+    var vh = window.innerHeight;
+    return boardImgs.some(function (img) { var r = img.getBoundingClientRect(); return r.width && r.bottom > 0 && r.top < vh; });
+  }
+  function redrawPausedBoards() {
+    if (paused && resumeFrame && !raf && (boardsCut || boardsInView())) resumeFrame();
+  }
+  boardImgs.forEach(function (img) { img.addEventListener('load', redrawPausedBoards); });
 
   // Palettes from the neutral ramp and the water bands; re-read when the
   // page switches between monochrome and color.
@@ -1608,6 +1635,7 @@ footer { display: flex; flex-direction: column; gap: 20px; padding-top: 120px; m
       }
 
       drawBoat(boat, t);
+      cutBoards();
     };
 
     var frame = function () {
