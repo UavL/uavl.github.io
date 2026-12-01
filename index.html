@@ -7,7 +7,7 @@
 <!-- CSP: the inline style and script blocks are allowed by their SHA-256 hash.
      After editing either block, regenerate both hashes and paste them below:
      python3 -c "import re,hashlib,base64;s=open('index.html','rb').read();[print(t.decode(),'sha256-'+base64.b64encode(hashlib.sha256(b).digest()).decode()) for t,b in re.findall(rb'\n<(style|script)>(.*?)</\1>',s,re.S)]" -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Uaj1RwLYerq0iM2heC6PZKttBVRHZ95MirL3xLxjptY='; style-src 'sha256-96oQHhVqyrUem9mXq3XPAcqPJ1ZtI3t5/0C7hqXJFGo='; img-src 'self' data:; font-src data:; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FA+6+Z0LJYxJToeuAJh5k5FRT4jE0U8uU8fHgbZov4E='; style-src 'sha256-5ddrQp6Uuf8Kvf5oTSvcHw4uYkO3jHnesig+Ea7YqLo='; img-src 'self' data:; font-src data:; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Segler Ink – Faster Electrical Ink: a 60 Hz e-ink tablet</title>
 <meta name="description" content="Segler Ink is a fast e-ink tablet project targeting 60 Hz+ refresh and under 30 ms input latency, readable in sunlight and built on the open Modos Labs Glider.">
@@ -83,7 +83,8 @@ svg { flex: none; }
 
 /* ── background layers ─────────────────────────────────────────── */
 main { position: relative; min-height: 100vh; overflow-x: clip; }
-.layer { position: fixed; inset: 0; z-index: 0; pointer-events: none; height: 100vh; }
+/* the water and veil lie under the page; the boat (#sketch) sails over the text, and the board renders and the tablet over the boat */
+.layer { position: fixed; inset: 0; z-index: -1; pointer-events: none; height: 100vh; }
 @supports (height: 100lvh) { .layer { height: 100lvh; } }
 .water {
   overflow: hidden;
@@ -97,7 +98,7 @@ main { position: relative; min-height: 100vh; overflow-x: clip; }
 .veil { background: linear-gradient(90deg, color-mix(in srgb, var(--n-100) 55%, transparent) 0%, color-mix(in srgb, var(--n-100) 50%, transparent) 72%, transparent 96%); }
 
 /* ── device reveal ─────────────────────────────────────────────── */
-.dev-stage { position: fixed; inset: 0; z-index: 2; pointer-events: none; visibility: hidden; }
+.dev-stage { position: fixed; inset: 0; z-index: 3; pointer-events: none; visibility: hidden; }
 /* riding with the hero the page scrolls it natively, so it can't lag behind the title on a phone */
 .dev-stage.rides { position: absolute; bottom: auto; }
 .dev {
@@ -114,7 +115,7 @@ main { position: relative; min-height: 100vh; overflow-x: clip; }
 .dev-cap p + p { font-size: 0.875rem; line-height: 1.55; color: var(--n-800); text-wrap: pretty; }
 
 /* ── layout ────────────────────────────────────────────────────── */
-.page { position: relative; z-index: 1; display: flex; justify-content: center; padding: 56px max(clamp(24px, 4vw, 56px), env(safe-area-inset-right)) 96px max(clamp(24px, 4vw, 56px), env(safe-area-inset-left)); }
+.page { position: relative; display: flex; justify-content: center; padding: 56px max(clamp(24px, 4vw, 56px), env(safe-area-inset-right)) 96px max(clamp(24px, 4vw, 56px), env(safe-area-inset-left)); }
 .shell { width: 100%; max-width: 1120px; display: grid; grid-template-columns: minmax(0, 180px) minmax(0, 1fr); gap: clamp(48px, 8vw, 120px); align-items: start; }
 .content { display: flex; flex-direction: column; min-width: 0; outline: none; }
 
@@ -176,7 +177,7 @@ section[id] { scroll-margin-top: 24px; }
 .board { display: flex; flex-direction: column; gap: 22px; padding-top: 96px; }
 .board-lede { font-size: 1rem; line-height: 1.6; color: var(--n-800); max-width: 56ch; text-wrap: pretty; }
 .board figure { margin: 0; }
-.board img { display: block; width: 100%; height: auto; filter: drop-shadow(0 22px 24px rgba(0,0,0,.26)); }
+.board img { position: relative; z-index: 2; display: block; width: 100%; height: auto; filter: drop-shadow(0 22px 24px rgba(0,0,0,.26)); }
 .board-hero { max-width: 640px; }
 .board-sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; max-width: 640px; }
 .board figcaption { margin-top: 12px; font-size: 0.8125rem; line-height: 1.5; color: var(--n-700); }
@@ -655,7 +656,8 @@ footer { display: flex; flex-direction: column; gap: 20px; padding-top: 120px; m
     if (w0 >= 160) {
       x0 = left + w0 / 2;
       y0 = t.top + t.height / 2;
-      if (pin) y0 = Math.max(y0, vh / 2);
+      // pinned, it rests where it will stay until the reveal, so scrolling never has to move it
+      if (pin) y0 = vh / 2;
     } else {
       var kick = (kickers[0].offsetParent ? kickers[0] : kickers[1]).getBoundingClientRect().top;
       var above = kick - heroTitle.parentElement.getBoundingClientRect().top;
@@ -777,7 +779,7 @@ footer { display: flex; flex-direction: column; gap: 20px; padding-top: 120px; m
     });
   }
 
-  function onScroll() { scrollRaf = 0; updateActive(); layoutDevice(); placeRipples(); redrawPausedBoards(); }
+  function onScroll() { scrollRaf = 0; updateActive(); layoutDevice(); placeRipples(); }
   function scheduleScroll() { if (!scrollRaf) scrollRaf = requestAnimationFrame(onScroll); }
   window.addEventListener('scroll', scheduleScroll, { passive: true });
   window.addEventListener('resize', scheduleScroll, { passive: true });
@@ -1156,33 +1158,6 @@ footer { display: flex; flex-direction: column; gap: 20px; padding-top: 120px; m
   // ── sketch: the boat, its wake, buoys and stones ────────────────
   var boat = null, drops = [], hover = null, lastW = 0, lastH = 0, ro = null, sketchScale = 1;
   var ctx = sketch.getContext('2d');
-  // The board renders float above the water: the boat and its marks pass under
-  // them. Each frame erases the sketch in the shape of every board image on
-  // screen (its own transparency is the stencil).
-  var boardImgs = [].slice.call(document.querySelectorAll('.board img')), boardsCut = false;
-  function cutBoards() {
-    var k = sketchScale, vh = window.innerHeight, any = false;
-    ctx.save();
-    ctx.globalCompositeOperation = 'destination-out';
-    boardImgs.forEach(function (img) {
-      if (!img.complete || !img.naturalWidth) return;
-      var r = img.getBoundingClientRect();
-      if (!r.width || r.bottom < 0 || r.top > vh) return;
-      any = true;
-      ctx.drawImage(img, r.left * k, r.top * k, r.width * k, r.height * k);
-    });
-    ctx.restore();
-    boardsCut = any;
-  }
-  // a paused sketch is drawn once, so redraw it while a board moves across it
-  function boardsInView() {
-    var vh = window.innerHeight;
-    return boardImgs.some(function (img) { var r = img.getBoundingClientRect(); return r.width && r.bottom > 0 && r.top < vh; });
-  }
-  function redrawPausedBoards() {
-    if (paused && resumeFrame && !raf && (boardsCut || boardsInView())) resumeFrame();
-  }
-  boardImgs.forEach(function (img) { img.addEventListener('load', redrawPausedBoards); });
 
   // Palettes from the neutral ramp and the water bands; re-read when the
   // page switches between monochrome and color.
@@ -1638,7 +1613,6 @@ footer { display: flex; flex-direction: column; gap: 20px; padding-top: 120px; m
       }
 
       drawBoat(boat, t);
-      cutBoards();
     };
 
     var frame = function () {
