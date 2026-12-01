@@ -7,7 +7,7 @@
 <!-- CSP: the inline style and script blocks are allowed by their SHA-256 hash.
      After editing either block, regenerate both hashes and paste them below:
      python3 -c "import re,hashlib,base64;s=open('index.html','rb').read();[print(t.decode(),'sha256-'+base64.b64encode(hashlib.sha256(b).digest()).decode()) for t,b in re.findall(rb'\n<(style|script)>(.*?)</\1>',s,re.S)]" -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8EU3wSfWJYwbcPBQ+4orBWKbS4Gei05P8oxMIDV/aoE='; style-src 'sha256-MB6AlELdtfUelad26yfpGT8VHGfnJXe44Jn5ljzR46k='; img-src 'self' data:; font-src data:; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Uaj1RwLYerq0iM2heC6PZKttBVRHZ95MirL3xLxjptY='; style-src 'sha256-782dK7c2XIwu39fH7mpVgA68N0OuVNM8EHBYSTD6lns='; img-src 'self' data:; font-src data:; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Segler Ink – Faster Electrical Ink: a 60 Hz e-ink tablet</title>
 <meta name="description" content="Segler Ink is a fast e-ink tablet project targeting 60 Hz+ refresh and under 30 ms input latency, readable in sunlight and built on the open Modos Labs Glider.">
@@ -101,14 +101,17 @@ main { position: relative; min-height: 100vh; overflow-x: clip; }
 /* riding with the hero the page scrolls it natively, so it can't lag behind the title on a phone */
 .dev-stage.rides { position: absolute; bottom: auto; }
 .dev {
-  position: absolute; left: 50%; top: 50%; width: 320px; height: 362px; margin: -181px 0 0 -160px;
-  border: solid var(--n-900); border-width: 19px 62px 19px 14px; border-radius: 18px;
+  /* drawn after the prototype: a cream 3D-printed case, thin even bezels, and a wider right edge that hides the front light */
+  --case: #e4d6bc; --case-rim: #b9a888;
+  position: absolute; left: 50%; top: 50%; width: 276px; height: 341px; margin: -170.5px 0 0 -138px;
+  border: solid var(--case); border-width: 8px 25px 8px 8px; border-radius: 4px;
   transform-origin: 50% 50%;
-  box-shadow: 0 50px 90px -40px rgba(0,0,0,.55), 0 18px 30px -18px rgba(0,0,0,.35), 0 0 0 1px rgba(0,0,0,.55);
+  box-shadow: 0 50px 90px -40px rgba(0,0,0,.5), 0 18px 30px -18px rgba(0,0,0,.3), 0 0 0 1px var(--case-rim);
 }
-.dev-screen { position: absolute; inset: 0; background: rgba(70,66,52,.05); box-shadow: inset 0 0 0 1px rgba(0,0,0,.4), inset 0 3px 10px rgba(0,0,0,.16); }
-.dev-grip { position: absolute; top: 0; bottom: 0; left: 100%; width: 62px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5%; padding-bottom: 14%; }
-.dev-grip span { display: block; width: 11%; height: 13%; border-radius: 999px; background: color-mix(in srgb, var(--n-900) 84%, var(--n-100)); box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 1px 1px rgba(0,0,0,.4); }
+.dev-screen { position: absolute; inset: 0; background: rgba(70,66,52,.05); box-shadow: inset 0 0 0 1.5px rgba(30,30,34,.7), inset 0 3px 10px rgba(0,0,0,.16); }
+.dev-grip { position: absolute; top: 0; bottom: 0; left: 100%; width: 25px; padding: 3% 0; }
+/* the front light's LEDs, along the inner edge of the right bezel */
+.dev-grip span { display: block; width: 2px; height: 100%; margin-left: 16%; border-radius: 1px; background: radial-gradient(circle, rgba(196,160,92,.55) 0 0.8px, transparent 1.3px) 0 0 / 2px 9px repeat-y; }
 .dev-cap { position: absolute; left: 50%; top: 50%; width: min(36ch, 86vw); display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; opacity: 0; }
 .dev-cap p + p { font-size: 0.875rem; line-height: 1.55; color: var(--n-800); text-wrap: pretty; }
 
@@ -328,11 +331,11 @@ footer { display: flex; flex-direction: column; gap: 20px; padding-top: 120px; m
   <div class="dev-stage" aria-hidden="true">
     <div class="dev" id="dev">
       <div class="dev-screen" id="dev-screen"></div>
-      <div class="dev-grip" id="dev-grip"><span></span><span></span></div>
+      <div class="dev-grip" id="dev-grip"><span></span></div>
     </div>
     <div class="dev-cap" id="dev-cap">
       <p class="kicker">The device</p>
-      <p><span class="mono-only">Placeholder hardware at the proportions of an 8-inch ereader. The Segler Ink prototype is in development.</span><span class="color-only">The same 8-inch body, imagined with a color e-ink panel. A plan for after the monochrome prototype.</span></p>
+      <p><span class="mono-only">Drawn after the current prototype: an 8-inch e-ink panel in a 3D-printed case, with the front light along the right edge.</span><span class="color-only">The same 8-inch body, imagined with a color e-ink panel. A plan for after the monochrome prototype.</span></p>
     </div>
   </div>
 
@@ -599,6 +602,8 @@ footer { display: flex; flex-direction: column; gap: 20px; padding-top: 120px; m
   // ── device reveal while scrolling past the spacer ───────────────
   // While the device is shown, the water and boat are clipped to its screen;
   // screenRect holds that screen in client coordinates (null otherwise).
+  // the prototype's case in mm: an 8-inch panel (121.9 x 162.6) with 4.1 mm bezels, 3.8 mm on the left and 12.6 mm on the right
+  var DEV_W = 138.3, DEV_H = 170.8;
   var devW = 0, layersHidden = false, screenRect = null, settled = false;
   function inScreen(x, y) {
     var q = screenRect;
@@ -622,16 +627,16 @@ footer { display: flex; flex-direction: column; gap: 20px; padding-top: 120px; m
       return;
     }
     var vw = doc.clientWidth || window.innerWidth, vh = window.innerHeight;
-    var W = Math.min(vw * 0.86, vh * 0.62, 520), H = W * 181.4 / 160.5, u = W / 160.5;
+    var W = Math.min(vw * 0.86, vh * 0.57, 480), H = W * DEV_H / DEV_W, u = W / DEV_W;
     if (devW !== W) {
       devW = W;
       dev.style.width = W + 'px';
       dev.style.height = H + 'px';
       dev.style.marginLeft = -W / 2 + 'px';
       dev.style.marginTop = -H / 2 + 'px';
-      dev.style.borderWidth = 9.4 * u + 'px ' + 31 * u + 'px ' + 9.4 * u + 'px ' + 7 * u + 'px';
-      dev.style.borderRadius = 10 * u + 'px';
-      devGrip.style.width = 31 * u + 'px';
+      dev.style.borderWidth = 4.1 * u + 'px ' + 12.6 * u + 'px ' + 4.1 * u + 'px ' + 3.8 * u + 'px';
+      dev.style.borderRadius = 1.6 * u + 'px';
+      devGrip.style.width = 12.6 * u + 'px';
     }
     // a turns the tablet toward the title; 0 is square-on. Perspective follows W so the look holds at any size.
     var tilt = function (a) { return ' perspective(' + 3 * W + 'px) rotateY(' + -14 * a + 'deg) rotateX(' + 5 * a + 'deg)'; };
@@ -656,7 +661,7 @@ footer { display: flex; flex-direction: column; gap: 20px; padding-top: 120px; m
     } else {
       var kick = (kickers[0].offsetParent ? kickers[0] : kickers[1]).getBoundingClientRect().top;
       var above = kick - heroTitle.parentElement.getBoundingClientRect().top;
-      w0 = Math.min(W * 0.75, (above - 24) * 160.5 / 181.4);
+      w0 = Math.min(W * 0.75, (above - 24) * DEV_W / DEV_H);
       x0 = c.right - w0 / 2;
       y0 = kick - above / 2;
     }
@@ -676,7 +681,7 @@ footer { display: flex; flex-direction: column; gap: 20px; padding-top: 120px; m
     var extra = Math.max(0, -top - span);
     doc.classList.add('is-dry');
     var e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
-    var sw = 121.9 * u, sh = 162.6 * u, dx = -12 * u;
+    var sw = 121.9 * u, sh = 162.6 * u, dx = -4.4 * u;
     var s0 = Math.max(vw / sw, vh / sh) * 1.04;
     // pinned, it grows from its resting pose; if it scrolled away, it comes back
     // the old way, from a screen that fills the window
