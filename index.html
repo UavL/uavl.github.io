@@ -7,7 +7,7 @@
 <!-- CSP: the inline style and script blocks are allowed by their SHA-256 hash.
      After editing either block, regenerate both hashes and paste them below:
      python3 -c "import re,hashlib,base64;s=open('index.html','rb').read();[print(t.decode(),'sha256-'+base64.b64encode(hashlib.sha256(b).digest()).decode()) for t,b in re.findall(rb'\n<(style|script)>(.*?)</\1>',s,re.S)]" -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-XwDmipThGLq3mgcVd7OoYw/M4O5ApO8WopaucdDfJuI='; style-src 'sha256-yvBXuad1XaO0beYpvb5LqPg2vE6/RzwgW9MgFR0pdys='; img-src 'self' data:; font-src data:; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-c6M1FP5Vqe7WYIjt/R4xS0m6y62Efy8uIoJFRrH/YKo='; style-src 'sha256-MB6AlELdtfUelad26yfpGT8VHGfnJXe44Jn5ljzR46k='; img-src 'self' data:; font-src data:; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Segler Ink – Faster Electrical Ink: a 60 Hz e-ink tablet</title>
 <meta name="description" content="Segler Ink is a fast e-ink tablet project targeting 60 Hz+ refresh and under 30 ms input latency, readable in sunlight and built on the open Modos Labs Glider.">
@@ -171,6 +171,14 @@ section[id] { scroll-margin-top: 24px; }
 .stat dt { font-size: 0.75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--n-700); }
 .stat dd { margin: 0; font-size: clamp(1.625rem, 0.25rem + 3vw, 2.125rem); font-weight: 500; line-height: 1.1; letter-spacing: -.02em; }
 .note { font-size: 0.8125rem; line-height: 1.6; color: var(--n-700); }
+
+.board { display: flex; flex-direction: column; gap: 22px; padding-top: 96px; }
+.board-lede { font-size: 1rem; line-height: 1.6; color: var(--n-800); max-width: 56ch; text-wrap: pretty; }
+.board figure { margin: 0; }
+.board img { display: block; width: 100%; height: auto; filter: drop-shadow(0 22px 24px rgba(0,0,0,.26)); }
+.board-hero { max-width: 640px; }
+.board-sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; max-width: 640px; }
+.board figcaption { margin-top: 12px; font-size: 0.8125rem; line-height: 1.5; color: var(--n-700); }
 .dev-spacer { height: 160vh; }
 
 /* ── legal pages (shown via #impressum / #datenschutz) ─────────── */
@@ -254,7 +262,8 @@ footer { display: flex; flex-direction: column; gap: 20px; padding-top: 120px; m
   .rail-link svg { display: none; }
   .hero { min-height: calc(100vh - 72px); min-height: calc(100svh - 72px); padding-bottom: 28px; gap: 20px; }
   .hero h1 { font-size: clamp(2.5rem, 0.25rem + 12.5vw, 4rem); }
-  .why, .targets { padding-top: 48px; }
+  .why, .targets, .board { padding-top: 48px; }
+  .board-sides { gap: 20px; }
   .item { grid-template-columns: 30px minmax(0, 1fr); padding: 18px 0; }
   .item h3 { font-size: 1.0625rem; }
   .item p { font-size: 0.9375rem; }
@@ -265,6 +274,7 @@ footer { display: flex; flex-direction: column; gap: 20px; padding-top: 120px; m
 }
 @media (max-width: 26.25em) {
   .stats { grid-template-columns: minmax(0, 1fr); }
+  .board-sides { grid-template-columns: minmax(0, 1fr); }
   .stat { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 12px; }
 }
 @media (max-height: 30em) and (orientation: landscape) {
@@ -278,6 +288,7 @@ footer { display: flex; flex-direction: column; gap: 20px; padding-top: 120px; m
   html { scroll-behavior: auto; }
   .rail-link { transition: none; }
   .stat { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--n-100); }
+  .board img { filter: none; }
   body::after { display: none; }
 }
 /* Windows High Contrast: author colors and background images are overridden, so draw lines as borders and drop the decoration under the text */
@@ -335,6 +346,7 @@ footer { display: flex; flex-direction: column; gap: 20px; padding-top: 120px; m
       <nav aria-label="Sections" class="rail-nav">
         <a class="rail-link mono-only" href="#different" data-section="different"><span>Why e-ink</span><svg width="12" height="12" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M128 40v176M56 144l72 72 72-72" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <a class="rail-link mono-only" href="#targets" data-section="targets"><span>Targets</span><svg width="12" height="12" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M128 40v176M56 144l72 72 72-72" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="rail-link mono-only" href="#board" data-section="board"><span>The board</span><svg width="12" height="12" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M128 40v176M56 144l72 72 72-72" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <a class="rail-link color-only" href="#plans" data-section="plans"><span>Color plans</span><svg width="12" height="12" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M128 40v176M56 144l72 72 72-72" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <a class="rail-link color-only" href="#roadmap" data-section="roadmap"><span>Roadmap</span><svg width="12" height="12" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M128 40v176M56 144l72 72 72-72" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </nav>
@@ -373,6 +385,31 @@ footer { display: flex; flex-direction: column; gap: 20px; padding-top: 120px; m
           <div class="stat"><dt>Battery</dt><dd>Days</dd></div>
         </dl>
         <p class="note">Design targets for the prototype, not measured results.</p>
+      </section>
+
+      <section class="board mono-only" id="board" aria-labelledby="board-title">
+        <h2 class="kicker" id="board-title">The board</h2>
+        <p class="board-lede">The Segler V1 mainboard, designed from scratch for a battery-powered tablet. A Linux system-in-package runs the software, an FPGA with the open Caster controller from the Glider project drives the e-ink panel, and a small microcontroller looks after power and charging.</p>
+        <figure class="board-hero">
+          <img src="board-3d.png" width="1600" height="1133" loading="lazy" decoding="async" alt="3D render of the Segler V1 mainboard at an angle: a green circuit board with the FPGA, its DDR3L memory, the OSD62x system-in-package, the power management chip and two USB-C ports.">
+        </figure>
+        <div class="board-sides">
+          <figure>
+            <img src="board-top.png" width="1200" height="1160" loading="lazy" decoding="async" alt="Top side of the Segler V1 mainboard, seen from above, with the main chips labelled on the silkscreen: DDR3L, FPGA, QSPI, OSD62x and PMIC.">
+            <figcaption>Top: compute, display controller and power</figcaption>
+          </figure>
+          <figure>
+            <img src="board-bottom.png" width="1200" height="1160" loading="lazy" decoding="async" alt="Bottom side of the Segler V1 mainboard, with the 40-pin e-ink panel connector, the front light connector and the microSD slot.">
+            <figcaption>Bottom: panel, front light and microSD</figcaption>
+          </figure>
+        </div>
+        <dl class="stats">
+          <div class="stat"><dt>Board size</dt><dd>95&nbsp;×&nbsp;90&nbsp;mm</dd></div>
+          <div class="stat"><dt>Copper layers</dt><dd>6</dd></div>
+          <div class="stat"><dt>Parts placed</dt><dd>457</dd></div>
+          <div class="stat"><dt>Ports</dt><dd>2&nbsp;×&nbsp;USB-C</dd></div>
+        </dl>
+        <p class="note">3D renders of the KiCad design, not photos. The first boards have not been built yet.</p>
       </section>
 
       <section class="why color-only" id="plans" aria-labelledby="plans-title">
@@ -548,7 +585,7 @@ footer { display: flex; flex-direction: column; gap: 20px; padding-top: 120px; m
   var scrollRaf = 0;
   function updateActive() {
     var line = window.innerHeight * 0.4, act = null;
-    ['different', 'targets', 'plans', 'roadmap'].forEach(function (id) {
+    ['different', 'targets', 'board', 'plans', 'roadmap'].forEach(function (id) {
       var el = $(id);
       if (el && el.offsetParent && el.getBoundingClientRect().top <= line) act = id;
     });

@@ -19,6 +19,10 @@ Design targets for the prototype, not measured results.
 - Panel: monochrome
 - Battery: days
 
+## The board
+
+The Segler V1 mainboard, designed from scratch for a battery-powered tablet: a Linux system-in-package runs the software, an FPGA with the open Caster controller from the Glider project drives the e-ink panel, and a small microcontroller looks after power and charging. 95 × 90 mm, 6 copper layers, 457 parts, 2 × USB-C. The images on the site are 3D renders of the KiCad design, not photos; the first boards have not been built yet.
+
 ## The name
 
 Segler is German for a sailboat, and for a glider: fluid, smooth and fast. The name also nods to the Modos Labs Glider, the open e-ink platform this project builds on.
