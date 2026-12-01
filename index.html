@@ -7,7 +7,7 @@
 <!-- CSP: the inline style and script blocks are allowed by their SHA-256 hash.
      After editing either block, regenerate both hashes and paste them below:
      python3 -c "import re,hashlib,base64;s=open('index.html','rb').read();[print(t.decode(),'sha256-'+base64.b64encode(hashlib.sha256(b).digest()).decode()) for t,b in re.findall(rb'\n<(style|script)>(.*?)</\1>',s,re.S)]" -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Uaj1RwLYerq0iM2heC6PZKttBVRHZ95MirL3xLxjptY='; style-src 'sha256-782dK7c2XIwu39fH7mpVgA68N0OuVNM8EHBYSTD6lns='; img-src 'self' data:; font-src data:; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Uaj1RwLYerq0iM2heC6PZKttBVRHZ95MirL3xLxjptY='; style-src 'sha256-96oQHhVqyrUem9mXq3XPAcqPJ1ZtI3t5/0C7hqXJFGo='; img-src 'self' data:; font-src data:; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Segler Ink – Faster Electrical Ink: a 60 Hz e-ink tablet</title>
 <meta name="description" content="Segler Ink is a fast e-ink tablet project targeting 60 Hz+ refresh and under 30 ms input latency, readable in sunlight and built on the open Modos Labs Glider.">
@@ -110,8 +110,6 @@ main { position: relative; min-height: 100vh; overflow-x: clip; }
 }
 .dev-screen { position: absolute; inset: 0; background: rgba(70,66,52,.05); box-shadow: inset 0 0 0 1.5px rgba(30,30,34,.7), inset 0 3px 10px rgba(0,0,0,.16); }
 .dev-grip { position: absolute; top: 0; bottom: 0; left: 100%; width: 25px; padding: 3% 0; }
-/* the front light's LEDs, along the inner edge of the right bezel */
-.dev-grip span { display: block; width: 2px; height: 100%; margin-left: 16%; border-radius: 1px; background: radial-gradient(circle, rgba(196,160,92,.55) 0 0.8px, transparent 1.3px) 0 0 / 2px 9px repeat-y; }
 .dev-cap { position: absolute; left: 50%; top: 50%; width: min(36ch, 86vw); display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; opacity: 0; }
 .dev-cap p + p { font-size: 0.875rem; line-height: 1.55; color: var(--n-800); text-wrap: pretty; }
 
@@ -331,11 +329,11 @@ footer { display: flex; flex-direction: column; gap: 20px; padding-top: 120px; m
   <div class="dev-stage" aria-hidden="true">
     <div class="dev" id="dev">
       <div class="dev-screen" id="dev-screen"></div>
-      <div class="dev-grip" id="dev-grip"><span></span></div>
+      <div class="dev-grip" id="dev-grip"></div>
     </div>
     <div class="dev-cap" id="dev-cap">
       <p class="kicker">The device</p>
-      <p><span class="mono-only">Drawn after the current prototype: an 8-inch e-ink panel in a 3D-printed case, with the front light along the right edge.</span><span class="color-only">The same 8-inch body, imagined with a color e-ink panel. A plan for after the monochrome prototype.</span></p>
+      <p><span class="mono-only">Drawn after the current prototype: an 8-inch e-ink panel in a 3D-printed case.</span><span class="color-only">The same 8-inch body, imagined with a color e-ink panel. A plan for after the monochrome prototype.</span></p>
     </div>
   </div>
 
